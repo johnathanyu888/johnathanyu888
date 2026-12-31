@@ -1,0 +1,49 @@
+name: Update GitHub Metrics
+
+on:
+  # Refresh metrics twice daily
+  schedule:
+    - cron: "0 */12 * * *"
+  # Allow manual runs from the GitHub Actions tab
+  workflow_dispatch:
+  # Re-run automatically when this workflow configuration changes
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/metrics.yml"
+
+jobs:
+  github-metrics:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Generate Overview & Isometric Calendar Metrics
+        uses: lowlighter/metrics@latest
+        with:
+          # Create a classic Personal Access Token (scopes: public_repo, read:user — or repo for private stats)
+          # and save it under Settings -> Secrets and variables -> Actions -> METRICS_TOKEN
+          token: ${{ secrets.METRICS_TOKEN }}
+
+          # Target user and output path
+          user: johnathanyu888
+          filename: metrics/github-metrics.svg
+          optimize: yes
+
+          # Layout & theme (classic automatically adapts to GitHub Light & Dark mode)
+          template: classic
+          config_display: large
+          config_timezone: America/New_York
+
+          # Overview sections (omits header so it doesn't show account join date)
+          base: activity, community, repositories
+          base_indepth: yes
+
+          # 3D Isometric Contribution Calendar
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+
+          # Commit settings
+          committer_branch: main
+          committer_message: "chore(metrics): update ${filename} [skip ci]"

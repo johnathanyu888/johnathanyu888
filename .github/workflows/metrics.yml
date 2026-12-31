@@ -28,7 +28,7 @@ jobs:
 
           # Target user and output path
           user: johnathanyu888
-          filename: metrics/github-metrics.svg
+          filename: metrics/metrics.svg
           optimize: yes
 
           # Layout & theme (classic automatically adapts to GitHub Light & Dark mode)

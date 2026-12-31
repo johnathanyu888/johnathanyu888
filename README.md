@@ -5,5 +5,5 @@
 ### Hey, I'm John 👋
 
 <p align="center">
-  <img src="./metrics/github-metrics.svg?raw=true" alt="John Yu's GitHub Overview and Isometric Contribution Calendar" width="100%" />
+  <img src="./metrics/metrics.svg" alt="John Yu's GitHub Overview and Isometric Contribution Calendar" width="100%" />
 </p>

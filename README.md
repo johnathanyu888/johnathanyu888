@@ -3,7 +3,3 @@
 </p>
 
 ### Hey, I'm John 👋
-
-<p align="center">
-  <img src="./metrics/metrics.svg" alt="John Yu's GitHub Overview and Isometric Contribution Calendar" width="100%" />
-</p>
